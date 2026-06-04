@@ -1,0 +1,12 @@
+GenieData/
+CharacterModels/
+UserData/
+__pycache__/
+*.pyc
+.git/
+.vscode/
+.idea/
+test/
+GENIE_ENV/
+*.md
+LICENSE

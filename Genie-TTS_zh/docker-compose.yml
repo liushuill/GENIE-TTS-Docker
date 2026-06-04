@@ -1,0 +1,33 @@
+services:
+  genie-tts:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: genie-tts-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - genie_data:/app/GenieData
+      - character_models:/app/character_models
+      - data:/app/data
+      - uploads:/app/uploads
+      - output:/app/output
+      - character_models_hf:/app/CharacterModels
+    environment:
+      - GENIE_DATA_DIR=/app/GenieData
+      - HF_ENDPOINT=https://hf-mirror.com
+      - HF_HUB_ENABLE_PROGRESS_BAR=1
+      - Max_Cached_Character_Models=3
+      - Max_Cached_Reference_Audio=10
+    dns:
+      - 114.114.114.114
+      - 223.5.5.5
+    restart: unless-stopped
+
+volumes:
+  genie_data:
+  character_models:
+  character_models_hf:
+  data:
+  uploads:
+  output:

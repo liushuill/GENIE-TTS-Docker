@@ -1,0 +1,36 @@
+services:
+  genie-tts:
+    build: .
+    container_name: genie-tts-server
+    ports:
+      - "8000:8000"
+    volumes:
+      # GenieData 持久化（~391MB，避免重复下载）
+      - genie_data:/app/GenieData
+      # 角色模型目录（从 WebUI 转换的模型存放在这里）
+      - character_models:/app/character_models
+      # 角色配置持久化（characters.json，容器重启自动恢复）
+      - data:/app/data
+      # 上传临时文件（参考音频等）
+      - uploads:/app/uploads
+      # 输出音频
+      - output:/app/output
+      # HF 预定义角色（feibi/mika/thirtyseven）
+      - character_models_hf:/app/CharacterModels
+    environment:
+      - GENIE_DATA_DIR=/app/GenieData
+      - HF_HUB_ENABLE_PROGRESS_BAR=1
+      - Max_Cached_Character_Models=3
+      - Max_Cached_Reference_Audio=10
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    restart: unless-stopped
+
+volumes:
+  genie_data:
+  character_models:
+  character_models_hf:
+  data:
+  uploads:
+  output:

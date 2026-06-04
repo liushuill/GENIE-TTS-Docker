@@ -1,0 +1,32 @@
+# Genie-TTS
+
+# 通用
+onnx
+onnxruntime==1.22.1
+tokenizers
+numpy
+soundfile
+sounddevice
+soxr
+pyyaml
+pydantic
+huggingface_hub[hf_xet]
+fastapi
+uvicorn[standard]
+
+# 日文 G2P
+pyopenjtalk-plus
+
+# 英文 G2P
+nltk
+
+# 中文 G2P
+pypinyin
+g2pM
+jieba_fast
+
+# 韩语 G2P
+jamo
+ko_pron
+g2pk2
+eunjeon
